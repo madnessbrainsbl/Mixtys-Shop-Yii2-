@@ -1,0 +1,23 @@
+# Dependencies and build
+/vendor/
+/runtime/
+/uploads/
+/.env
+composer.phar
+
+# Local configs with secrets (do NOT commit)
+app/config/*-local.php
+app/config/web.php
+app/config/console.php
+app/config/db.php
+
+# OS/editor junk
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs and temp
+log.txt
+Sales_Report_*.xlsx
+

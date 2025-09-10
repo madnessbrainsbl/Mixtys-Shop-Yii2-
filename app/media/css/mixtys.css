@@ -1,0 +1,16 @@
+.h__top {min-height:41px;font-size:12px;}h__top,.h__top.bgbl { background-color: #f6f6f8;color:#878787 } .header-text >.cg,.h__top .nt_currency,.h__top .nt-social .cb { color:#878787  } .h__top .cr { color:#940303  } .header-text >a:not(.cg),.dark_mode_true .header-text>a:not(.cg) { color:#878787  }
+
+.footer__top a:hover{color: #000000}.footer__top .signup-newsletter-form,.footer__top .signup-newsletter-form input.input-text {background-color: transparent;}.footer__top .signup-newsletter-form input.input-text {color: #878787 }.footer__top .signup-newsletter-form .submit-btn {color:#ffffff;background-color: #222222 }.footer__top .widget-title { color: #222222 }.footer__top a:not(:hover) { color: #878787 }.footer__top .signup-newsletter-form,.footer__top .signup-newsletter-form input.input-text{ border-color: #878787 }.footer__top .nt_bg_overlay:after{ background-color: #000000;opacity: 0.0 }.footer__top_wrap {background-color: #f6f6f8;background-repeat: no-repeat;background-size: cover;background-attachment: scroll;background-position: center center;color:#878787 }
+
+.thumb_left .col_thumb{order:1;}
+
+.atc-slide:not(.btn_full_true) .single_add_to_cart_button,.atc-slide:not(.btn_full_true) .variations_button{width:auto;min-width:160px;max-width:100%}
+input[type="submit"], button, a.button{border-radius: 0;}
+
+.variations_button .nt_add_w, .variations_button .nt_add_cp{border-radius: 0;}
+.qty{position: relative;margin-top:-39px;}
+.qty button{border:0px;background: none;}
+
+.wishlistadd .facl{color: black;}
+.ttip_nt .tt_txt{top:-10px;}
+

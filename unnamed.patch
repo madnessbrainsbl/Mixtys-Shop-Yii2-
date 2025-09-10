@@ -1,0 +1,216 @@
+Index: app/bolt/views/uploads/index.php
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/bolt/views/uploads/index.php b/app/bolt/views/uploads/index.php
+--- a/app/bolt/views/uploads/index.php	
++++ b/app/bolt/views/uploads/index.php	(date 1737126846239)
+@@ -1,15 +1,2 @@
+ <?php
+-
+-use yii\grid\GridView;
+-use yii\helpers\Html;
+-use yii\widgets\ActiveForm;
+-
+-$this->title = 'Партионная Поставка ';
+-
+-?>
+-
+-<div class="date-filter">
+-
+-
+-
+-</div>
++echo 1;
+\ No newline at end of file
+Index: app/bolt/models/Orders.php
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/bolt/models/Orders.php b/app/bolt/models/Orders.php
+new file mode 100644
+--- /dev/null	(date 1737127070701)
++++ b/app/bolt/models/Orders.php	(date 1737127070701)
+@@ -0,0 +1,59 @@
++<?php
++
++return [
++
++    'modules' => [
++        'admin' => [
++            'class' => 'yii\bolt\AdminModule',
++        ],
++        'dynamikjs' => [
++            'class' => 'dastanaron\dropzone\DynamicJSModule'
++        ],
++    ],
++    'components' => [
++        'urlManager' => [
++            'enablePrettyUrl' => true,
++            'showScriptName' => false,
++            'rules' => [
++                'supplies' => 'supplies/index',
++                'supplies/upload-template' => 'supplies/upload-template',
++                'supplies/upload-file' => 'supplies/upload-file',
++                /*
++                                'admin/<controller:\w+>/<action:[\w-]+>/<id:\d+>' => 'admin/<controller>/<action>',
++                                'admin/<module:\w+>/<controller:\w+>/<action:[\w-]+>/<id:\d+>' => 'admin/<module>/<controller>/<action>'
++                */
++
++                /*
++                                'admin/<module:\w+>/<itemid:\d+>/<controller:\w+>/<action:[\w-]+>' => 'admin/<module>/<controller>/<action>',
++                                'admin/<module:\w+>/<item:\d+>/<controller:\w+>/<action:[\w-]+>/<id:\d+>' => 'admin/<module>/<controller>/<action>',
++                                'admin/<controller:\w+>/<action:[\w-]+>/<id:\d+>' => 'admin/<controller>/<action>',
++                                    'admin/<module:\w+>/<controller:\w+>/<action:[\w-]+>/<id:\d+>' => 'admin/<module>/<controller>/<action>'
++                */
++            ],
++        ],
++        /*
++                'user' => [
++                    'identityClass' => 'yii\bolt\models\Admin',
++                    'enableAutoLogin' => true,
++                    'authTimeout' => 86400,
++                ],
++        */
++        'i18n' => [
++            'translations' => [
++                'bolt' => [
++                    'class' => 'yii\i18n\PhpMessageSource',
++                    'sourceLanguage' => 'en-US',
++                    'basePath' => '@bolt/messages',
++                    'fileMap' => [
++                        'bolt' => 'admin.php',
++                    ]
++                ]
++            ],
++        ],
++        'formatter' => [
++            'sizeFormatBase' => 1000
++        ],
++    ],
++    'bootstrap' => ['admin']
++
++];
+\ No newline at end of file
+Index: app/bolt/modules/orders/controllers/AController.php
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/bolt/modules/orders/controllers/AController.php b/app/bolt/modules/orders/controllers/AController.php
+--- a/app/bolt/modules/orders/controllers/AController.php	
++++ b/app/bolt/modules/orders/controllers/AController.php	(date 1737126950997)
+@@ -1,6 +1,7 @@
+ <?php
+ namespace yii\bolt\modules\orders\controllers;
+ 
++use CdekSDK\Common\Order;
+ use yii\bolt\models\Orders;
+ use Yii;
+ use yii\db\Query;
+@@ -23,8 +24,6 @@
+ use yii\bolt\behaviors\SortableController;
+ use yii\bolt\behaviors\StatusController;
+ 
+-use yii\bolt\models\Orders as Order;
+-
+ class AController extends Controller
+ {
+ 	public function sendJSONResponse($data, $httpStatus=200, $isError=null)
+@@ -35,7 +34,7 @@
+ 
+ 	public function actionView($id)
+ 	{
+-		$item = Order::findOne($id);
++		$item = Orders::findOne($id);
+ 		
+ 		return $this->render('item', [
+ 			'item' => $item
+Index: app/bolt/controllers/UploadsController.php
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/bolt/controllers/UploadsController.php b/app/bolt/controllers/UploadsController.php
+--- a/app/bolt/controllers/UploadsController.php	
++++ b/app/bolt/controllers/UploadsController.php	(date 1737126846274)
+@@ -2,35 +2,7 @@
+ 
+ namespace yii\bolt\controllers;
+ 
+-
+-use yii\web\Controller;
+-use yii\web\UploadedFile;
+-
+-class UploadsController extends \yii\bolt\components\Controller
++class UploadsController
+ {
+-    public function actionIndex()
+-    {
+-        return $this->render('index');
+-    }
+ 
+-    public function actionUploadTemplate()
+-    {
+-        $filePath = '/path/to/template.xlsx'; // Shablon faylining yo'li
+-        return \Yii::$app->response->sendFile($filePath, 'shablon_postavki.xlsx');
+-    }
+-
+-    public function actionUploadFile()
+-    {
+-        $model = new UploadForm();
+-        if (\Yii::$app->request->isPost) {
+-            $model->file = UploadedFile::getInstance($model, 'file');
+-            if ($model->validate()) {
+-                $filePath = '/path/to/uploads/' . $model->file->baseName . '.' . $model->file->extension;
+-                $model->file->saveAs($filePath);
+-                // Faylni qayta ishlash kodini bu yerda yozish mumkin
+-            }
+-        }
+-
+-        return $this->redirect(['index']);
+-    }
+-}
++}
+\ No newline at end of file
+diff --git a/app/runtime/cache/f6/f604f1515352a0aa9d6226a4beabddf6.bin b/app/runtime/cache/f6/f604f1515352a0aa9d6226a4beabddf6.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..d3dc56bbc7ecef2453c2503f090077bbe2ab6ec6
+GIT binary patch
+literal 18617
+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
+X`P4l|zyzdV!tm#t*?-DB+`aw_1o{_o
+

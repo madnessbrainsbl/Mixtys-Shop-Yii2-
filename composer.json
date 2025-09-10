@@ -1,0 +1,69 @@
+{
+    "minimum-stability": "dev",
+    "require": {
+        "php": ">=5.6",
+        "yiisoft/yii2": "~2.0.14",
+        "yiisoft/yii2-bootstrap": "~2.0.0",
+        "yiisoft/yii2-swiftmailer": "~2.0.0",
+        "codemix/yii2-localeurls": "^1.7",
+        "yiisoft/yii2-authclient": "~2.1.0",
+        "ratchet/pawl": "dev-master",
+        "pkpass/pkpass": "dev-master",
+        "bryglen/yii2-apns-gcm": "1.0.5",
+        "sanmai/cdek-sdk": "dev-main",
+        "guzzlehttp/guzzle": "^7.1@dev",
+        "guzzlehttp/psr7": "^1.6.1",
+        "dastanaron/yii2-dropzone-widget": "@dev",
+        "skeeks/yii2-assets-auto-compress": "*",
+        "tooyz/moysklad": "dev-master",
+        "yoomoney/yookassa-sdk-php": "dev-master",
+        "hflabs/dadata": "dev-master",
+        "evgeek/moysklad": "dev-master",
+        "phpoffice/phpspreadsheet": "dev-master"
+    },
+    "require-dev": {
+        "yiisoft/yii2-debug": "~2.0.0",
+        "yiisoft/yii2-gii": "~2.0.0",
+        "yiisoft/yii2-faker": "~2.0.0",
+        "friendsofphp/php-cs-fixer": "~2.12"
+    },
+    "autoload": {
+        "psr-4": { "yii\\bolt\\": "app/bolt/" }
+    },
+    "config": {
+        "process-timeout": 1800,
+        "fxp-asset": {
+            "enabled": false
+        },
+        "allow-plugins": {
+            "yiisoft/yii2-composer": true
+        }
+    },
+    "scripts": {
+        "post-install-cmd": [
+            "yii\\composer\\Installer::postInstall"
+        ],
+        "post-create-project-cmd": [
+            "yii\\composer\\Installer::postCreateProject",
+            "yii\\composer\\Installer::postInstall"
+        ]
+    },
+    "extra": {
+        "yii\\composer\\Installer::postCreateProject": {
+            "generateCookieValidationKey": [
+                "app/config/web.php"
+            ]
+        },
+        "writable": [
+            "assets",
+            "uploads",
+            "runtime"
+        ]
+    },
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://asset-packagist.org"
+        }
+    ]
+}
